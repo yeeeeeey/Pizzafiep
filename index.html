@@ -58,7 +58,7 @@
             </div>
         </div>
     </section>
-    <section class="cardápio">
+    <section class="cardapio">
         <h2>Cardápio</h2>
         <div class="lista">
             <ul data-title="🍕 Tradicional">
@@ -74,24 +74,109 @@
             <ul data-title="🔥 Especial">
                 <li>Camarão com Catupiry</li>
                 <li>Carne seca com Cream Cheese</li>
-                <li> Filé Mignon com Chedar</li>
-                <li>Strogonnof de Frango ou Carne</li>
-                <li>Picanha Acebolada</li>
-                <li>5 Queijos</li>
-                <li>6 Queijos</li>
+                <li>Filé Mignon com Cheddar</li>
+                <li>Strogonoff de Frango ou Carne</li>
+                <li>Picanha</li>
+                <li>5 queijos</li>
+                <li>6 queijos</li>
             </ul>
-              <div class="lista">
-            <ul data-title="🍫 Doces">
+            <ul data-title="🍫 Doce">
                 <li>Chocolate</li>
-                <li>Prestigio</li>
+                <li>Prestígio</li>
                 <li>Romeu e Julieta</li>
                 <li>Banana com Canela</li>
                 <li>Banana Nevada</li>
+            </ul>
         </div>
-        
     </section>
+    <section class="sobre">
+        <div class="conteudo">
+            <h2>Sobre nós</h2>
+            <div class="texto-topo">
+                <p>Na Pizza FIEP, acreditamos que boas histórias começam ao redor de uma mesa. Nosso espaço nasceu com a ideia de unir pessoas, sabores e momentos especiais em um ambiente acolhedor, inspirado nas tradicionais pizzarias italianas. <br></p>
+            </div>
+            <img src="./pizza.png" alt="pizza">
+            <div class="texto">
+                <p>Tudo começa com ingredientes selecionados, massa preparada com cuidado e o aroma irresistível que sai do forno a lenha. Cada pizza é feita com dedicação, respeitando a tradição, mas também trazendo um toque de criatividade que torna cada experiência única. <br>
+Mais do que servir pizzas, queremos criar memórias. Seja em um encontro entre amigos, uma pausa depois de um dia de trabalho ou uma comemoração especial, a Pizza FIEP é um lugar para compartilhar, conversar e aproveitar o melhor da boa comida. <br>
+                </p>
+            </div>
+        </div>
+    </section>
+   <section id="contato" class="py-5">
+        <div class="contato-footer">
+            <h2>Entre em Contato</h2>
+        </div>
+        <div class="contato-wrapper">
+            <div class="contato-mapa">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3603.4006275209863!2d-49.27225819999999!3d-25.424866299999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x94dce411bd7d31bd%3A0xd55f5236caf94127!2sR.%20Paula%20Gomes%2C%20270%20-%20S%C3%A3o%20Francisco%2C%20Curitiba%20-%20PR%2C%2080510-070!5e0!3m2!1spt-BR!2sbr!4v1777905590727!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <div class="container"> <!-- formulario -->
+                <form id="whatsappForm" class="mt-4">
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Seu Nome</label>
+                        <input type="text" class="form-control" id="name" placeholder="Digite seu nome" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Seu E-mail</label>
+                        <input type="email" class="form-control" id="email" placeholder="Digite seu e-mail" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Sua Mensagem</label>
+                        <textarea class="form-control" id="message" rows="4" placeholder="Digite sua mensagem"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Enviar</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div>
+            <p>&copy;Afonso H. F. Machado</p>
+        </div>
+        <div>
+            <p>(41)99999-9999</p>
+            <p>R.Paula Gomes, 270, São Francisco</p>
+        </div>
+    </footer>
     
-    <script src="script.js"></script>
+    
+    <script>
+        const toggle=document.getElementById("menu-toggle");
+        const menu=document.getElementById("menu");
+        const overlay=document.getElementById("overlay");
+
+        toggle.addEventListener("click", () => {
+            menu.classList.toggle("active");
+            overlay.classList.toggle("active");
+        });
+        overlay.addEventListener("click", () => {
+            menu.classList.remove("active");
+            overlay.classList.remove("active");
+        });
+
+        const whatsappForm = document.getElementById("whatsappForm");
+
+        if (whatsappForm) {
+            whatsappForm.addEventListener("submit", (event) => {
+                event.preventDefault();
+
+                const name = document.getElementById("name").value.trim();
+                const email = document.getElementById("email").value.trim();
+                const message = document.getElementById("message").value.trim();
+
+                const phone = "5541999999999"; // número em formato internacional sem sinais
+                const text = `Olá! Meu nome é ${name}.%0AEmail: ${email}.%0AMensagem: ${message}`;
+                const whatsappUrl = `https://wa.me/${phone}?text=${encodeURIComponent(text)}`;
+
+                window.open(whatsappUrl, "_blank");
+            });
+}
+    </script>
     
 </body>
 </html>
